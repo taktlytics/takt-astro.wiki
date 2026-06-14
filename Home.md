@@ -65,6 +65,25 @@ import { track } from '@vskstudio/takt-astro'
 track('Signup', { revenue: { amount: '9.00', currency: 'USD' } })
 ```
 
+## Widgets
+
+Thin wrappers around Takt's server-rendered badge SVG and embed iframe.
+
+```astro
+---
+import Badge from '@vskstudio/takt-astro/Badge.astro'
+import Embed from '@vskstudio/takt-astro/Embed.astro'
+---
+<Badge domain="example.com" variant="d" />
+<Embed domain="example.com" theme="dark" />
+```
+
+`Badge` renders an `<img>` with props `domain`, `variant` (`'a' | 'b' | 'd'`), `glyph` (`'unplug' | 'dash' | 'off' | 'eyeoff'`), `lang` (`'fr' | 'en'`), and `host`. Its `alt` defaults to `"takt"` and can be overridden.
+
+`Embed` renders an `<iframe>` with props `domain`, `theme` (`'light' | 'dark' | 'auto'`), `lang`, `host`, `width` (default `404`), `height` (default `264`), and `title` (default `"takt"`). The iframe is sandboxed (`sandbox="allow-scripts allow-same-origin"`) and ships a fixed `referrerpolicy="strict-origin-when-cross-origin"`; both are locked and cannot be weakened by a consumer.
+
+Extra attributes pass through to the underlying element, but the built `src` is locked and cannot be overridden. The optional `host` must be an absolute `http(s)` URL — core validates it and throws on anything else (e.g. a `javascript:` URL), and reduces it to its origin (dropping path/query). An empty `host` resolves same-origin.
+
 ## License
 
 MIT
