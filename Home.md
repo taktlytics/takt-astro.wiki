@@ -1,6 +1,6 @@
 # @vskstudio/takt-astro
 
-Astro integration for [Takt](https://github.com/vskstudio/takt-core), privacy-friendly analytics. It injects a tiny browser runtime that boots Takt, fires the initial pageview, and tracks client-side navigations — including [Astro View Transitions](https://docs.astro.build/en/guides/view-transitions/).
+Astro integration for [Takt](https://github.com/taktlytics/takt-core), privacy-friendly analytics. It injects a tiny browser runtime that boots Takt, fires the initial pageview, and tracks client-side navigations — including [Astro View Transitions](https://docs.astro.build/en/guides/view-transitions/).
 
 ## Install
 
@@ -96,7 +96,7 @@ The `<Takt />` component renders the tag itself when `routeTemplates` is set:
 <Takt domain="example.com" routeTemplates />
 ```
 
-`Astro.routePattern` exists from Astro 5. On Astro 4 no tag is rendered, so `redactRoutes` still applies and the real path is sent otherwise. This mode merges every article of a public blog into one row, so it suits private areas better; `redactRoutes` is usually the right tool for a public site. The CDN snippet of `@vskstudio/takt-core` does not support these options. Details and pattern syntax: [core wiki, Privacy](https://github.com/vskstudio/takt-core/wiki/Privacy#route-redaction).
+`Astro.routePattern` exists from Astro 5. On Astro 4 no tag is rendered, so `redactRoutes` still applies and the real path is sent otherwise. This mode merges every article of a public blog into one row, so it suits private areas better; `redactRoutes` is usually the right tool for a public site. The CDN snippet of `@vskstudio/takt-core` does not support these options. Details and pattern syntax: [core wiki, Privacy](https://github.com/taktlytics/takt-core/wiki/Privacy#route-redaction).
 
 ## Custom events
 
@@ -156,6 +156,6 @@ MIT
 ---
 
 ### Links
-- **Repository**: [github.com/vskstudio/takt-astro](https://github.com/vskstudio/takt-astro)
+- **Repository**: [github.com/taktlytics/takt-astro](https://github.com/taktlytics/takt-astro)
 - **npm**: [`@vskstudio/takt-astro`](https://www.npmjs.com/package/@vskstudio/takt-astro)
-- **Core**: [takt-core](https://github.com/vskstudio/takt-core) · [its wiki](https://github.com/vskstudio/takt-core/wiki)
+- **Core**: [takt-core](https://github.com/taktlytics/takt-core) · [its wiki](https://github.com/taktlytics/takt-core/wiki)
