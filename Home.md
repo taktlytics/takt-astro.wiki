@@ -8,6 +8,8 @@ Astro integration for [Takt](https://github.com/vskstudio/takt-core), privacy-fr
 pnpm add @vskstudio/takt-astro @vskstudio/takt-core
 ```
 
+Both are peer dependencies: `astro` (`>=4`) and `@vskstudio/takt-core` (`>=0.9.0`).
+
 ## Usage
 
 Pick **one** of the two paths below — not both. Both boot core's default instance, so combining them would just re-initialise.
@@ -51,6 +53,8 @@ Both the integration and the component accept the same options:
 | `respectDnt` | `boolean` | `true` | Suppress events when Do Not Track is on. |
 | `excludeLocalhost` | `boolean` | `true` | Suppress events on localhost / private IPs. |
 | `exclude` | `string[]` | – | Path prefixes never tracked, e.g. `['/app', '/account']` (segment-bounded, checked at send time). |
+| `debug` | `boolean` | `false` | Log each payload to the browser console (`console.debug`) before sending it. |
+| `scrubUrl` | `(url: string) => string` | – | **Integration only** (a function cannot cross the component's JSON config). Rewrite each URL before it is sent: page, referrer, and the `url` prop of outbound-link and file-download events. Must be self-contained, since it is stringified at build time. |
 
 ## View Transitions
 
@@ -64,6 +68,26 @@ Re-exported from core for convenience:
 import { track } from '@vskstudio/takt-astro'
 
 track('Signup', { revenue: { amount: '9.00', currency: 'USD' } })
+```
+
+## Consent
+
+`optOut`, `optIn` and `isOptedOut` are re-exported from core. They do not wait for the runtime to boot: they read and write the stored choice (`takt_ignore` in localStorage) directly. A consent banner can therefore run before the injected runtime, and the instance it boots later honours the choice. Call them from a client-side `<script>`, since the choice lives in the browser.
+
+```astro
+<button id="analytics-toggle"></button>
+<script>
+  import { isOptedOut, optIn, optOut } from '@vskstudio/takt-astro'
+  const button = document.getElementById('analytics-toggle')
+  const render = () => {
+    if (button) button.textContent = isOptedOut() ? 'Enable analytics' : 'Disable analytics'
+  }
+  button?.addEventListener('click', () => {
+    isOptedOut() ? optIn() : optOut()
+    render()
+  })
+  render()
+</script>
 ```
 
 ## Widgets
