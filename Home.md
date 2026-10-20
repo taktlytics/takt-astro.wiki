@@ -1,6 +1,6 @@
 # @vskstudio/takt-astro
 
-Astro integration for [Takt](https://github.com/taktlytics/takt-core), privacy-friendly analytics. It injects a tiny browser runtime that boots Takt, fires the initial pageview, and tracks client-side navigations — including [Astro View Transitions](https://docs.astro.build/en/guides/view-transitions/).
+Astro integration for [Takt](https://github.com/taktlytics/takt-core), privacy-friendly analytics. It injects a tiny browser runtime that boots Takt, fires the initial pageview, and tracks client-side navigations, including [Astro View Transitions](https://docs.astro.build/en/guides/view-transitions/).
 
 ## Install
 
@@ -12,7 +12,7 @@ Both are peer dependencies: `astro` (`>=4`) and `@vskstudio/takt-core` (`>=0.10.
 
 ## Usage
 
-Pick **one** of the two paths below — not both. Both boot core's default instance, so combining them would just re-initialise.
+Pick **one** of the two paths below, not both. Both boot core's default instance, so combining them would just re-initialise.
 
 ### Integration (recommended)
 
@@ -52,9 +52,9 @@ Both the integration and the component accept the same options:
 | `spa` | `boolean` | `true` | Track client-side navigations. |
 | `respectDnt` | `boolean` | `true` | Suppress events when Do Not Track is on. |
 | `excludeLocalhost` | `boolean` | `true` | Suppress events on localhost / private IPs. |
-| `exclude` | `string[]` | – | Path prefixes never tracked, e.g. `['/app', '/account']` (segment-bounded, checked at send time). |
+| `exclude` | `string[]` | - | Path prefixes never tracked, e.g. `['/app', '/account']` (segment-bounded, checked at send time). |
 | `debug` | `boolean` | `false` | Log each payload to the browser console (`console.debug`) before sending it. |
-| `scrubUrl` | `(url: string) => string` | – | **Integration only** (a function cannot cross the component's JSON config). Rewrite each URL before it is sent: page, referrer, and the `url` prop of outbound-link and file-download events. Must be self-contained, since it is stringified at build time. |
+| `scrubUrl` | `(url: string) => string` | - | **Integration only** (a function cannot cross the component's JSON config). Rewrite each URL before it is sent: page, referrer, and the `url` prop of outbound-link and file-download events. Must be self-contained, since it is stringified at build time. |
 | `redactRoutes` | `string[]` | none | Route patterns sent in place of the real path, e.g. `['/verify/[token]']` sends `/verify/[token]` instead of `/verify/abc123`. See [Route redaction](#route-redaction). |
 | `routeTemplates` | `boolean` | `false` | Send every page as its Astro route template (`/blog/[slug]`), read from `Astro.routePattern`. Needs Astro 5 and the route meta, see [Route redaction](#route-redaction). |
 | `redactUndecodablePaths` | `boolean` | `true` | Send an undecodable path as `/[redacted]`. `false` decodes it leniently. Since 0.10.0. |
@@ -63,7 +63,7 @@ Both the integration and the component accept the same options:
 
 ## View Transitions
 
-Astro's client router navigates via `history.pushState`. Core's SPA tracking patches `pushState`, so a single pageview fires per client navigation — including View Transitions DOM swaps — while `init()` fires the one initial pageview. That single source means navigations are never double-counted. The runtime is SSR/prerender safe — it only runs in the browser.
+Astro's client router navigates via `history.pushState`. Core's SPA tracking patches `pushState`, so a single pageview fires per client navigation, including View Transitions DOM swaps, while `init()` fires the one initial pageview. That single source means navigations are never double-counted. The runtime is SSR/prerender safe. It only runs in the browser.
 
 ## Route redaction
 
@@ -150,7 +150,7 @@ import Embed from '@vskstudio/takt-astro/Embed.astro'
 
 `Embed` renders an `<iframe>` with props `domain`, `theme` (`'light' | 'dark' | 'auto'`), `lang`, `host`, `width` (default `404`), `height` (default `264`), and `title` (default `"takt"`). The iframe is sandboxed (`sandbox="allow-scripts allow-same-origin"`) and ships a fixed `referrerpolicy="strict-origin-when-cross-origin"`; both are locked and cannot be weakened by a consumer.
 
-Extra attributes pass through to the underlying element, but the built `src` is locked and cannot be overridden. The optional `host` must be an absolute `http(s)` URL — core validates it and throws on anything else (e.g. a `javascript:` URL), and reduces it to its origin (dropping path/query). An empty `host` resolves same-origin.
+Extra attributes pass through to the underlying element, but the built `src` is locked and cannot be overridden. The optional `host` must be an absolute `http(s)` URL. Core validates it and throws on anything else (e.g. a `javascript:` URL), and reduces it to its origin (dropping path/query). An empty `host` resolves same-origin.
 
 Component subpaths: `@vskstudio/takt-astro/Takt.astro`, `/TaktRoute.astro`, `/Badge.astro`, `/Embed.astro`.
 
