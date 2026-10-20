@@ -8,7 +8,7 @@ Astro integration for [Takt](https://github.com/taktlytics/takt-core), privacy-f
 pnpm add @vskstudio/takt-astro @vskstudio/takt-core
 ```
 
-Both are peer dependencies: `astro` (`>=4`) and `@vskstudio/takt-core` (`>=0.10.0` since 0.8.0 of this package, `>=0.9.0` before). Since 0.10.0 of this package, `@vskstudio/takt-core` must be `>=0.12.1`.
+Both are peer dependencies: `astro` (`>=4`) and `@vskstudio/takt-core` (`>=0.10.0` since 0.8.0 of this package, `>=0.9.0` before). Since 0.10.1 of this package, `@vskstudio/takt-core` must be `>=0.12.2`.
 
 ## Usage
 
