@@ -8,7 +8,7 @@ Astro integration for [Takt](https://github.com/taktlytics/takt-core), privacy-f
 pnpm add @vskstudio/takt-astro @vskstudio/takt-core
 ```
 
-Both are peer dependencies: `astro` (`>=4`) and `@vskstudio/takt-core` (`>=0.10.0` since 0.8.0 of this package, `>=0.9.0` before).
+Both are peer dependencies: `astro` (`>=4`) and `@vskstudio/takt-core` (`>=0.10.0` since 0.8.0 of this package, `>=0.9.0` before). Since 0.10.0 of this package, `@vskstudio/takt-core` must be `>=0.12.1`.
 
 ## Usage
 
@@ -57,6 +57,9 @@ Both the integration and the component accept the same options:
 | `scrubUrl` | `(url: string) => string` | – | **Integration only** (a function cannot cross the component's JSON config). Rewrite each URL before it is sent: page, referrer, and the `url` prop of outbound-link and file-download events. Must be self-contained, since it is stringified at build time. |
 | `redactRoutes` | `string[]` | none | Route patterns sent in place of the real path, e.g. `['/verify/[token]']` sends `/verify/[token]` instead of `/verify/abc123`. See [Route redaction](#route-redaction). |
 | `routeTemplates` | `boolean` | `false` | Send every page as its Astro route template (`/blog/[slug]`), read from `Astro.routePattern`. Needs Astro 5 and the route meta, see [Route redaction](#route-redaction). |
+| `redactUndecodablePaths` | `boolean` | `true` | Send an undecodable path as `/[redacted]`. `false` decodes it leniently. Since 0.10.0. |
+| `track404` | `boolean` | `false` | Report 404 pages. |
+| `fileExtensions` | `string[]` | none | Narrow `files` to these extensions. Since 0.10.0. |
 
 ## View Transitions
 
@@ -97,6 +100,8 @@ The `<Takt />` component renders the tag itself when `routeTemplates` is set:
 ```
 
 `Astro.routePattern` exists from Astro 5. On Astro 4 no tag is rendered, so `redactRoutes` still applies and the real path is sent otherwise. This mode merges every article of a public blog into one row, so it suits private areas better; `redactRoutes` is usually the right tool for a public site. The CDN snippet of `@vskstudio/takt-core` does not support these options. Details and pattern syntax: [core wiki, Privacy](https://github.com/taktlytics/takt-core/wiki/Privacy#route-redaction).
+
+Since 0.10.0 (with `@vskstudio/takt-core` 0.12.1), a path that cannot be decoded, such as one with a malformed percent escape, is sent as `/[redacted]` by default, since the raw value may hide a secret. Pass `redactUndecodablePaths: false` to the integration (or the `<Takt />` prop) to decode it leniently instead.
 
 ## Custom events
 
